@@ -152,8 +152,8 @@ func (p *marshal) field(oneof bool, numGen *counter, field *protogen.Field) {
 			p.encodeFixed64(p.Ident("math", "Float64bits"), `(float64(*m.`+fieldname, `))`)
 			p.encodeKey(fieldNumber, wireType)
 		} else if !oneof {
-			p.P(`if m.`, fieldname, ` != 0 {`)
-			p.encodeFixed64(p.Ident("math", "Float64bits"), `(float64(m.`, fieldname, `))`)
+			p.P(`if f := `, p.Ident("math", "Float64bits"), `(float64(m.`, fieldname, `)); f != 0 {`)
+			p.encodeFixed64("f")
 			p.encodeKey(fieldNumber, wireType)
 			p.P(`}`)
 		} else {
@@ -178,8 +178,8 @@ func (p *marshal) field(oneof bool, numGen *counter, field *protogen.Field) {
 			p.encodeFixed32(p.Ident("math", "Float32bits"), `(float32(*m.`+fieldname, `))`)
 			p.encodeKey(fieldNumber, wireType)
 		} else if !oneof {
-			p.P(`if m.`, fieldname, ` != 0 {`)
-			p.encodeFixed32(p.Ident("math", "Float32bits"), `(float32(m.`+fieldname, `))`)
+			p.P(`if f := `, p.Ident("math", "Float32bits"), `(float32(m.`, fieldname, `)); f != 0 {`)
+			p.encodeFixed32("f")
 			p.encodeKey(fieldNumber, wireType)
 			p.P(`}`)
 		} else {

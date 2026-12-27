@@ -251,9 +251,9 @@ func (m *DoubleValue) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	_ = i
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if f := math.Float64bits(float64(m.Value)); f != 0 {
 		i -= 8
-		binary.LittleEndian.PutUint64(dAtA[i:], uint64(math.Float64bits(float64(m.Value))))
+		binary.LittleEndian.PutUint64(dAtA[i:], uint64(f))
 		i--
 		dAtA[i] = 0x9
 	}
@@ -286,9 +286,9 @@ func (m *FloatValue) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	_ = i
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if f := math.Float32bits(float32(m.Value)); f != 0 {
 		i -= 4
-		binary.LittleEndian.PutUint32(dAtA[i:], uint32(math.Float32bits(float32(m.Value))))
+		binary.LittleEndian.PutUint32(dAtA[i:], uint32(f))
 		i--
 		dAtA[i] = 0xd
 	}
@@ -568,9 +568,9 @@ func (m *DoubleValue) MarshalToSizedBufferVTStrict(dAtA []byte) (int, error) {
 	_ = i
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if f := math.Float64bits(float64(m.Value)); f != 0 {
 		i -= 8
-		binary.LittleEndian.PutUint64(dAtA[i:], uint64(math.Float64bits(float64(m.Value))))
+		binary.LittleEndian.PutUint64(dAtA[i:], uint64(f))
 		i--
 		dAtA[i] = 0x9
 	}
@@ -603,9 +603,9 @@ func (m *FloatValue) MarshalToSizedBufferVTStrict(dAtA []byte) (int, error) {
 	_ = i
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if f := math.Float32bits(float32(m.Value)); f != 0 {
 		i -= 4
-		binary.LittleEndian.PutUint32(dAtA[i:], uint32(math.Float32bits(float32(m.Value))))
+		binary.LittleEndian.PutUint32(dAtA[i:], uint32(f))
 		i--
 		dAtA[i] = 0xd
 	}
@@ -865,7 +865,7 @@ func (m *DoubleValue) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if math.Float64bits(float64(m.Value)) != 0 {
 		n += 9
 	}
 	return n
@@ -877,7 +877,7 @@ func (m *FloatValue) SizeVT() (n int) {
 	}
 	var l int
 	_ = l
-	if m.Value != 0 {
+	if math.Float32bits(float32(m.Value)) != 0 {
 		n += 5
 	}
 	return n
