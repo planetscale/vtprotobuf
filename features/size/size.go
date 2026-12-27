@@ -81,7 +81,11 @@ func (p *size) field(oneof bool, field *protogen.Field, sizeName string) {
 		} else if repeated {
 			p.P(`n+=`, strconv.Itoa(key+8), `*len(m.`, fieldname, `)`)
 		} else if !oneof && !nullable {
-			p.P(`if m.`, fieldname, ` != 0 {`)
+			if field.Desc.Kind() == protoreflect.DoubleKind {
+				p.P(`if `, p.Ident("math", "Float64bits"), `(float64(m.`, fieldname, `)) != 0 {`)
+			} else {
+				p.P(`if m.`, fieldname, ` != 0 {`)
+			}
 			p.P(`n+=`, strconv.Itoa(key+8))
 			p.P(`}`)
 		} else {
@@ -93,7 +97,11 @@ func (p *size) field(oneof bool, field *protogen.Field, sizeName string) {
 		} else if repeated {
 			p.P(`n+=`, strconv.Itoa(key+4), `*len(m.`, fieldname, `)`)
 		} else if !oneof && !nullable {
-			p.P(`if m.`, fieldname, ` != 0 {`)
+			if field.Desc.Kind() == protoreflect.FloatKind {
+				p.P(`if `, p.Ident("math", "Float32bits"), `(float32(m.`, fieldname, `)) != 0 {`)
+			} else {
+				p.P(`if m.`, fieldname, ` != 0 {`)
+			}
 			p.P(`n+=`, strconv.Itoa(key+4))
 			p.P(`}`)
 		} else {
